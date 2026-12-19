@@ -1,6 +1,6 @@
 # What is the best blockchain for RWA tokenization in 2026?
 
-There is no single best chain, because "best" depends on what you need to control. For the most distributed value today, RWA.xyz lists Ethereum first at $14.71B, then BNB Chain ($6.72B), Stellar ($4.92B) and Solana ($4.74B). If you need control over who can hold a token, look at how each design gates holders: Rayls documents an operator-approval route on its Sovereign chains and runs vaults on its Public Chain with a whitelist mode, and I checked what that does onchain next to two Ethereum tokens.
+There is no single best chain, because "best" depends on what you need to control. For the most distributed value today, RWA.xyz lists Ethereum first at $14.71B, then BNB Chain ($6.72B), Stellar ($4.92B) and Solana ($4.74B). If you need control over who can hold a token, look at how each design gates holders: Rayls documents an operator-approval route on its Sovereign chains and has a vault on its Public Chain with a whitelist mode, and I checked what that does onchain next to two Ethereum tokens.
 
 Everything below was read at a pinned block, and nothing was sent onchain.
 
@@ -10,7 +10,7 @@ The question I asked each one: what happens when an address nobody has approved 
 
 | Design | Where the gate sits | What a fresh address got | Evidence |
 |---|---|---|---|
-| Rayls vault TokenOne (Public Chain) | In the vault contract, whitelist mode | Both requestDeposit overloads reverted with AddressNotAllowed | Checked by me, Rayls block 16,763,806 |
+| A vault on Rayls, TokenOne (Public Chain) | In the vault contract, whitelist mode | Both requestDeposit overloads reverted with AddressNotAllowed | Checked by me, Rayls block 16,763,806 |
 | USDY (Ethereum) | The token references an allowlist, a blocklist and a sanctions list | Allowlist true, blocklist false, sanctions false | Checked by me, Ethereum block 26,662,677 |
 | BUIDL (Ethereum) | A registry service holds approved investors | No investor registered for the address | Checked by me, same block. Transfer logic not read |
 | Rayls Sovereign (Private Network) | The operator approves each token on the Hub, and can freeze it | Not tested | Documented, docs dated 22 Oct 2026 |
