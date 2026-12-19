@@ -1,0 +1,11 @@
+Step 1: connecting to https://ethereum-rpc.publicnode.com
+Step 2: choosing the finalized block first
+PINNED block 26662709 at 2026-12-19T06:46:47.000Z
+Step 3: 0x603bb6909be14f83282e03632280d91be7fb83b2 code bytes 17236
+  preTransferCheck(address,address,uint256) (1f227b43): selector present
+  validate(address,address,uint256) (aa3ad4e4): absent
+  getInvestor(address) (8f35a75e): selector present
+  getRegistryService() (caf4e3d4): absent
+  getComplianceService() (26206f77): absent
+  totalSupply() (18160ddd): selector present
+Done.

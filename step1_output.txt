@@ -1,0 +1,36 @@
+Step 1: connecting to https://ethereum-rpc.publicnode.com
+Step 2: using the finalized block chosen first
+PINNED block 26662677 at 2026-12-19T06:40:23.000Z
+
+Step 3.1: BUIDL (Ethereum) 0x7712c34205737192402172409a8F7ccef8aA2AEc
+  code bytes at pinned block: 703
+  EIP-1967 implementation slot: 0x0000000000000000000000000000000000000000000000000000000000000000
+  EIP-1967 admin slot: 0x0000000000000000000000000000000000000000000000000000000000000000
+  name(): BlackRock USD Institutional Digital Liquidity Fund
+  symbol(): BUIDL
+  decimals(): 6
+  totalSupply(): 160568860077549
+  owner(): 0xe01605f6b6dC593b7d2917F4a0940db2A625b09e
+  paused(): not present or reverted
+  allowlist(): not present or reverted
+  blocklist(): not present or reverted
+  sanctionsList(): not present or reverted
+  getDSService(1): 0x3a68756d0335E75C909bA1e8fEFC1D4832C36c60
+  getDSService(4): 0x0Dac900f26DE70336f2320F7CcEDeE70fF6A1a5B
+  getDSService(8): 0x07A1EBFb9a9A421249DDC71Bddb8860cc077E3a9
+
+Step 3.2: USDY (Ethereum) 0x96F6eF951840721AdBF46Ac996b59E0235CB985C
+  code bytes at pinned block: 2079
+  EIP-1967 implementation slot: 0x000000000000000000000000ea0f7eebdc2ae40edfe33bf03d332f8a7f617528
+  EIP-1967 admin slot: 0x0000000000000000000000003ed61633057da0bc58f84b2b9002845e56f94c19
+  name(): Ondo U.S. Dollar Yield
+  symbol(): USDY
+  decimals(): 18
+  totalSupply(): 1099027100803099127490199099
+  owner(): not present or reverted
+  paused(): false
+  allowlist(): 0x5Cd9e3a4C9933133B512Da1b6ba4672160e0C665
+  blocklist(): 0xd8c8174691d936E2C80114EC449037b13421B0a8
+  sanctionsList(): 0x40C57923924B5c5c5455c48D93317139ADDaC8fb
+
+Done. Source: https://ethereum-rpc.publicnode.com (a public node, not run by any project compared)

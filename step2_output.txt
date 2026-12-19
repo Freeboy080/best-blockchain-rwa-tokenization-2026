@@ -1,0 +1,26 @@
+Step 1: connecting to https://ethereum-rpc.publicnode.com
+Step 2: pinned block 26662677 at 2026-12-19T06:40:23.000Z
+Step 3: fresh address 0xBE67bBC6C29c3708597820937b22970A2b7932F5
+  nonce at pinned block: 0
+  ETH balance at pinned block: 0 wei
+
+Step 4: BUIDL gating (DS-style services)
+  trust service (id 1) getRole(owner 0xe01605f6b6dC593b7d2917F4a0940db2A625b09e): 1
+  trust service getRole(fresh): 0
+  registry service (id 4) getInvestor(fresh): ""
+  compliance service (id 8) preTransferCheck(fresh, fresh, 1): 15 | Not enough tokens
+
+Step 5: USDY gating (three lists)
+  allowlist.isAllowed(fresh): true
+  blocklist.isBlocked(fresh): false
+  sanctionsList.isSanctioned(fresh): false
+
+Step 6: who holds the admin keys (address type only)
+  BUIDL owner(): 0xe01605f6b6dC593b7d2917F4a0940db2A625b09e | code bytes 0 | multisig threshold -
+  USDY proxy admin: 0x3ed61633057da0bc58f84b2b9002845e56f94c19 | code bytes 1849 | multisig threshold not present or reverted
+  USDY proxy admin owner(): 0x1a694A09494E214a3Be3652e4B343B7B81A73ad7 | code bytes 171 | multisig threshold 4
+  USDY allowlist owner(): not present or reverted
+  USDY blocklist owner(): 0x99ca4f54F6Bb1c36C662e7C404f517D150FD1173 | code bytes 171 | multisig threshold 1
+  USDY sanctionsList owner(): 0xDF900dC8991474ab9d69F2c3b9C900c055fb36CD | code bytes 0 | multisig threshold -
+
+Done. All calls were eth_call or storage reads at block 26662677.

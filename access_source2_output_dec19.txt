@@ -1,0 +1,92 @@
+step 1/4 loading source
+step 2/4 enum AccessMode and the access check
+  Enums.sol:31: 
+  Enums.sol:32: /// @notice Access control mode for the vault
+  Enums.sol:33: enum AccessMode {
+  Enums.sol:34:     /// @notice Blacklist mode: all addresses allowed except blacklisted ones
+  Enums.sol:35:     Blacklist,
+  Enums.sol:36:     /// @notice Whitelist mode: only whitelisted addresses are allowed
+  Enums.sol:37:     Whitelist
+  Enums.sol:38: }
+  Enums.sol:39: 
+  Enums.sol:40: // ********************* ERC7540 ********************* //
+  AccessableLib.sol:118:     }
+  AccessableLib.sol:119: 
+  AccessableLib.sol:120:     /// @notice Returns true if the blacklist is active, false otherwise
+  AccessableLib.sol:121:     /// @return True if the access mode is Blacklist
+  AccessableLib.sol:122:     function isBlacklistMode() internal view returns (bool) {
+  AccessableLib.sol:123:         Accessable.AccessableStorage storage $ = _getAccessableStorage();
+  AccessableLib.sol:124:         return $.accessMode == AccessMode.Blacklist;
+  AccessableLib.sol:125:     }
+  AccessableLib.sol:126: 
+  AccessableLib.sol:127:     /// @notice Checks if an account is whitelisted or blacklisted
+  AccessableLib.sol:128:     /// @dev In v0.6.0, this function is extended to also enforce blacklist checks.
+  AccessableLib.sol:129:     /// @param account The address of the account to check
+  AccessableLib.sol:130:     /// @return True if the account is whitelisted or not blacklisted, false otherwise
+  AccessableLib.sol:131:     function isAllowed(
+  AccessableLib.sol:132:         address account
+  AccessableLib.sol:133:     ) public view returns (bool) {
+  AccessableLib.sol:134:         Accessable.AccessableStorage storage $ = _getAccessableStorage();
+  AccessableLib.sol:135: 
+  AccessableLib.sol:136:         if (RolesLib._getRolesStorage().feeRegistry.protocolFeeReceiver() == account) {
+  AccessableLib.sol:137:             // if the account is the protocol fee receiver, it is always whitelisted
+  AccessableLib.sol:138:             return true;
+  AccessableLib.sol:139:         }
+  AccessableLib.sol:140: 
+  AccessableLib.sol:141:         if (RolesLib._getRolesStorage().superOperator == account) {
+  AccessableLib.sol:142:             // if the account is the super operator, it is always whitelisted
+  AccessableLib.sol:143:             return true;
+  AccessableLib.sol:144:         }
+  AccessableLib.sol:145: 
+  AccessableLib.sol:146:         // if the whitelist is active, we check if the account is whitelisted
+  AccessableLib.sol:147:         // if the whitelist is in blacklist mode and the account is blacklisted we return false
+  AccessableLib.sol:148:         bool internalListApproval =
+  AccessableLib.sol:149:             $.accessMode == AccessMode.Whitelist ? $.isWhitelisted[account] : !$.isBlacklisted[account];
+  AccessableLib.sol:150: 
+  AccessableLib.sol:151:         // by default, we consider that the external sanctions list is not set
+  AccessableLib.sol:152:         // so we set the external approval to true
+step 3/4 every use of AddressNotAllowed in the source
+  Vault-v0.6.0.sol:19: AddressNotAllowed,
+  Vault-v0.6.0.sol:191: if (!isAllowed(msg.sender)) revert AddressNotAllowed(msg.sender);
+  Vault-v0.6.0.sol:192: if (!isAllowed(receiver)) revert AddressNotAllowed(receiver);
+  Vault-v0.6.0.sol:237: if (!isAllowed(msg.sender)) revert AddressNotAllowed(msg.sender);
+  Vault-v0.6.0.sol:238: if (!isAllowed(receiver)) revert AddressNotAllowed(receiver);
+  Vault-v0.6.0.sol:294: if (!isAllowed(msg.sender)) revert AddressNotAllowed(msg.sender);
+  Vault-v0.6.0.sol:336: // if (!isAllowed(msg.sender)) revert AddressNotAllowed(msg.sender);
+  Vault-v0.6.0.sol:371: // if (!isAllowed(msg.sender)) revert AddressNotAllowed(msg.sender);
+  Vault-v0.6.0.sol:392: if (!isAllowed(owner)) revert AddressNotAllowed(owner);
+  Vault-v0.6.0.sol:393: if (!isAllowed(receiver)) revert AddressNotAllowed(receiver);
+  Vault-v0.6.0.sol:394: if (!isAllowed(msg.sender)) revert AddressNotAllowed(msg.sender);
+  Vault-v0.6.0.sol:435: if (!isAllowed(controller)) revert AddressNotAllowed(controller);
+  ERC7540.sol:14: AddressNotAllowed,
+  ERC7540.sol:215: if (!isAllowed(to)) revert AddressNotAllowed(to);
+  ERC7540.sol:216: if (!isAllowed(msg.sender)) revert AddressNotAllowed(msg.sender);
+  ERC7540.sol:229: if (!isAllowed(from)) revert AddressNotAllowed(from);
+  ERC7540.sol:230: if (!isAllowed(to)) revert AddressNotAllowed(to);
+  ERC7540.sol:231: if (!isAllowed(msg.sender)) revert AddressNotAllowed(msg.sender);
+  ERC7540.sol:426: if (!isAllowed(owner)) revert AddressNotAllowed(owner);
+  ERC7540.sol:427: if (!isAllowed(controller)) revert AddressNotAllowed(controller);
+  ERC7540.sol:429: if (!isAllowed(msg.sender)) revert AddressNotAllowed(msg.sender);
+  Errors.sol:129: error AddressNotAllowed(address _address);
+  ERC7540Lib.sol:12: AddressNotAllowed,
+  ERC7540Lib.sol:402: if (!AccessableLib.isAllowed(owner)) revert AddressNotAllowed(owner);
+  ERC7540Lib.sol:403: if (!AccessableLib.isAllowed(controller)) revert AddressNotAllowed(controller);
+  ERC7540Lib.sol:404: if (!AccessableLib.isAllowed(msg.sender)) revert AddressNotAllowed(msg.sender);
+  ERC7540Lib.sol:453: if (!AccessableLib.isAllowed(controller)) revert AddressNotAllowed(controller);
+  ERC7540Lib.sol:454: if (!AccessableLib.isAllowed(receiver)) revert AddressNotAllowed(receiver);
+  ERC7540Lib.sol:455: if (!AccessableLib.isAllowed(msg.sender)) revert AddressNotAllowed(msg.sender);
+  ERC7540Lib.sol:489: if (!AccessableLib.isAllowed(controller)) revert AddressNotAllowed(controller);
+  ERC7540Lib.sol:490: if (!AccessableLib.isAllowed(receiver)) revert AddressNotAllowed(receiver);
+  ERC7540Lib.sol:491: if (!AccessableLib.isAllowed(msg.sender)) revert AddressNotAllowed(msg.sender);
+  ERC7540Lib.sol:520: revert AddressNotAllowed(controller);
+  ERC7540Lib.sol:571: if (!AccessableLib.isAllowed(controller)) revert AddressNotAllowed(controller);
+  ERC7540Lib.sol:572: if (!AccessableLib.isAllowed(receiver)) revert AddressNotAllowed(receiver);
+  ERC7540Lib.sol:573: if (!AccessableLib.isAllowed(msg.sender)) revert AddressNotAllowed(msg.sender);
+  ERC7540Lib.sol:603: if (!AccessableLib.isAllowed(controller)) revert AddressNotAllowed(controller);
+  ERC7540Lib.sol:604: if (!AccessableLib.isAllowed(receiver)) revert AddressNotAllowed(receiver);
+  ERC7540Lib.sol:605: if (!AccessableLib.isAllowed(msg.sender)) revert AddressNotAllowed(msg.sender);
+step 4/4 simulating requestDeposit overloads from a fresh address
+  fresh address: 0x79970676cb63cf101B82F4F9eBAad81450181eaD
+  requestDeposit(uint256,address,address): reverted, AddressNotAllowed(0x79970676cb63cf101B82F4F9eBAad81450181eaD)
+  requestDeposit(uint256,address,address,address): reverted, AddressNotAllowed(0x79970676cb63cf101B82F4F9eBAad81450181eaD)
+done

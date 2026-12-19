@@ -1,0 +1,19 @@
+Step 1: connecting to https://ethereum-rpc.publicnode.com
+Step 2: choosing the finalized block first
+PINNED block 26662709 at 2026-12-19T06:46:47.000Z
+
+Step 3: USDY implementation bytecode
+  implementation 0xea0f7eebdc2ae40edfe33bf03d332f8a7f617528 | code bytes 10212
+  isAllowed(address) (babcc539): selector present
+  isBlocked(address) (fbac3951): selector present
+  isSanctioned(address) (df592f7d): selector present
+
+Step 4: BUIDL proxy, looking for its implementation
+  implementation(): not present or reverted
+  storage slot 0: 0x000000000000000000000000e01605f6b6dc593b7d2917f4a0940db2a625b09e
+  storage slot 1: 0x000000000000000000000001603bb6909be14f83282e03632280d91be7fb83b2
+  storage slot 2: 0x0000000000000000000000000000000000000000000000000000000000000005
+  storage slot 3: 0x000000000000000000000000e01605f6b6dc593b7d2917f4a0940db2a625b09e
+  storage slot 7: 0x0000000000000000000000000000000000000000000000000000920959ddeded
+
+Done. A selector in bytecode shows the function is referenced, not how it is used.

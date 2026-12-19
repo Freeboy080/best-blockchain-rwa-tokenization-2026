@@ -1,0 +1,27 @@
+Step 1: reading verified source from Blockscout (an independent explorer), published source only
+
+Source: USDY token implementation 0xea0f7eebdc2ae40edfe33bf03d332f8a7f617528
+  contract name: ? | files: 0
+  no source returned by the explorer
+
+Source: USDY allowlist (stub) 0x5Cd9e3a4C9933133B512Da1b6ba4672160e0C665
+  contract name: AllowlistStub | files: 2
+  --- full file contracts/usdy/allowlist/AllowlistStub.sol
+  18  import "contracts/interfaces/IAllowlistStub.sol";
+  20  contract AllowlistStub is IAllowlistStub {
+  21  function isAllowed(address) external pure returns (bool) {
+  22  return true;
+  23  }
+  24  }
+  --- full file contracts/interfaces/IAllowlistStub.sol
+  18  interface IAllowlistStub {
+  19  function isAllowed(address account) external view returns (bool);
+  20  }
+
+Source: BUIDL token (follow proxy) 0x7712c34205737192402172409a8F7ccef8aA2AEc
+  contract name: Proxy | files: 1
+
+Source: BUIDL compliance service (id 8) 0x07A1EBFb9a9A421249DDC71Bddb8860cc077E3a9
+  contract name: Proxy | files: 1
+
+Done.
