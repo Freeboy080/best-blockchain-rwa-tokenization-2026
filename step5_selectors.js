@@ -1,4 +1,4 @@
-const { ethers } = require(process.env.HOME + '/rayls-fee-test/node_modules/ethers');
+const { ethers } = require('ethers');
 const RPC = 'https://ethereum-rpc.publicnode.com';
 const USDY = '0x96F6eF951840721AdBF46Ac996b59E0235CB985C';
 const BUIDL = '0x7712c34205737192402172409a8F7ccef8aA2AEc';

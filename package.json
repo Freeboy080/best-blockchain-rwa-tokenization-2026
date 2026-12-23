@@ -1,0 +1,9 @@
+{
+  "name": "best-blockchain-rwa-tokenization-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fresh-address gating check on Rayls, USDY and BUIDL at pinned blocks",
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

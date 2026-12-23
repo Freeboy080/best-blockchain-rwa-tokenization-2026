@@ -1,4 +1,4 @@
-const { ethers } = require(process.env.HOME + '/rayls-fee-test/node_modules/ethers');
+const { ethers } = require('ethers');
 const RPC = 'https://ethereum-rpc.publicnode.com';
 const EXPL = 'https://eth.blockscout.com/api/v2/smart-contracts/';
 const PINNED = Number(process.argv[2]);

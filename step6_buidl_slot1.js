@@ -1,4 +1,4 @@
-const { ethers } = require(process.env.HOME + '/rayls-fee-test/node_modules/ethers');
+const { ethers } = require('ethers');
 const RPC = 'https://ethereum-rpc.publicnode.com';
 const A = '0x603bb6909be14f83282e03632280d91be7fb83b2';
 const SIGS = ['preTransferCheck(address,address,uint256)', 'validate(address,address,uint256)', 'getInvestor(address)', 'getRegistryService()', 'getComplianceService()', 'totalSupply()'];

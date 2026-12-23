@@ -1,4 +1,4 @@
-const { ethers } = require(process.env.HOME + '/rayls-fee-test/node_modules/ethers');
+const { ethers } = require('ethers');
 const RPC = 'https://mainnet-rpc.rayls.com';
 const EXP = 'https://explorer.rayls.com/api/v2';
 const IMPL = '0xd04DeaBa7fD06634764CbFfe140011C69063aC77';

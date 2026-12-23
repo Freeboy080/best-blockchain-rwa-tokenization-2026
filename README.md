@@ -77,7 +77,7 @@ Expected: "result":"0x0000000000000000000000000000000000000000000000000000000000
 
 ## Reproduce
 
-Needs Node and ethers v6. Free public nodes keep only recent state, so to read the exact blocks above use an archive RPC, or pick a fresh block and compare the pattern.
+Needs Node 18 or later. Run npm install once in this folder, which installs ethers v6 from package.json. Free public nodes keep only recent state, so to read the exact blocks above use an archive RPC, or pick a fresh block and compare the pattern.
 
     node step1_identify.js <ethereum block>
     node step2_gating.js <ethereum block>
