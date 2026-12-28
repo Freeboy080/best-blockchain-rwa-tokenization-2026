@@ -27,7 +27,7 @@ My own reading, not either source's framework: three questions sit under most of
 
 ## Ethereum: two tokens, two designs
 
-**USDY.** Ondo's docs (undated copies) say transfers are allowed only between wallets on an onchain allowlist, and that you query isAllowed to check a recipient. At the pinned block the allowlist address the token points to is a verified contract named AllowlistStub. Its source is: function isAllowed(address) external pure returns (bool) { return true; }. It returned true for the zero address and two fresh addresses. The token's compiled code references isAllowed, isBlocked and isSanctioned, so my reading is that the lists able to refuse an address onchain are the blocklist and the sanctions list. The docs may predate a change, and I did not ask Ondo. Eligibility rules that live off-chain are not visible here.
+**USDY.** Ondo's contract repo says holding USDY requires being on the allowlist, off the blocklist and off a sanctions list, with an external call to each on every transfer. At the pinned block the allowlist address the token points to is a verified contract named AllowlistStub. Its source is: function isAllowed(address) external pure returns (bool) { return true; }. It returned true for the zero address and two fresh addresses. The token's compiled code references isAllowed, isBlocked and isSanctioned, so my reading is that the lists able to refuse an address onchain are the blocklist and the sanctions list. The repo text may predate a change, and I did not ask Ondo. Eligibility rules that live off-chain are not visible here.
 
 Admin keys I could see: the proxy admin's owner is a contract with a signing threshold of 4. The blocklist owner is a contract with threshold 1. The sanctions list owner is a plain address with no code. The allowlist has no owner function. I did not identify who the signers are.
 
@@ -50,7 +50,7 @@ On the Rayls Public Chain (checked by me): the TokenOne vault (0x1811630B90e6966
 | Token references the three lists | step5_output.txt | Ethereum 26,662,709 (06:46:47) | Verified by me, reference only |
 | BUIDL registry has no investor for the fresh address | step2_output.txt | Ethereum 26,662,677 | Verified by me |
 | Admin address types and thresholds | step2_output.txt | Ethereum 26,662,677 | Verified by me |
-| Vault rejects a fresh address (2 overloads) | access_source2_output_dec19.txt | Rayls 16,763,806 (19 Dec, 07:00:59) | Verified by me |
+| Vault rejects a fresh address (2 overloads) | access_source2_output_dec19.txt, lines 88 to 91 (step 4/4) | Rayls 16,763,806 (19 Dec, 07:00:59) | Verified by me |
 | Sovereign approval and freeze rules | Rayls docs | docs dated 22 Oct 2026 | Documented |
 
 Fresh address on Ethereum: 0xBE67bBC6C29c3708597820937b22970A2b7932F5, derived from a text label, nonce 0 and balance 0 at the block. Fresh address on Rayls: 0x79970676cb63cf101B82F4F9eBAad81450181eaD.
@@ -87,7 +87,7 @@ Needs Node 18 or later. Run npm install once in this folder, which installs ethe
     node step6_buidl_slot1.js
     node access_source2_dec19.js <rayls block>
 
-The first runs at block 26,662,645 are kept as step1_output_block26662645.txt and step2_output_block26662645.txt. They match the later runs. The Rayls script comes from the earlier repo: https://github.com/Freeboy080/institutions-defi-compliance
+The first runs at block 26,662,645 are kept as step1_output_block26662645.txt and step2_output_block26662645.txt. They match the later runs. The Rayls script comes from the earlier repo: https://github.com/Freeboy080/institutions-defi-compliance/tree/f4c5475b6a297fdfdb6353336d5863c90b1d30b0
 
 ## What I found
 
@@ -105,7 +105,9 @@ The first runs at block 26,662,645 are kept as step1_output_block26662645.txt an
 - RWA.xyz BUIDL: https://app.rwa.xyz/assets/BUIDL
 - Chainstack, top RWA tokenization platforms: https://chainstack.com/top-rwa-tokenization-platforms-2026/
 - FinanceFeeds, best blockchains for tokenizing: https://financefeeds.com/the-best-blockchains-for-tokenizing/
-- Ondo docs, USDY transfers: https://docs.ondo.finance/general-access-products/usdy/faq/transfers
-- Ondo docs, USDY technology: https://docs.ondo.finance/general-access-products/usdy/faq/technology
+- Ondo USDY contracts (README): https://github.com/ondoprotocol/usdy/tree/3912ca0698c2992e4db997d0855e62588c44e2c0
+- Ondo docs, USDY on Mantle (blocklist): https://docs.ondo.finance/developer-guides/mantle-integration-guidelines
 - Ethereum public node: https://ethereum-rpc.publicnode.com
 - Blockscout (contract source): https://eth.blockscout.com
+
+Disclosure: I am a Rayls ambassador and a contributor to The Rail program. I wrote this for The Rail Deep Answer quest, and links to Rayls pages carry tracking parameters for that reason.
